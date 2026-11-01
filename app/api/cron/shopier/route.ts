@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { syncShopierCatalog } from "@/lib/shopier";
 
 export const runtime = "nodejs";
-export const maxDuration = 30;
+export const maxDuration = 60;
 export const dynamic = "force-dynamic";
 
 function isAuthorized(request: Request): boolean {
@@ -22,5 +22,12 @@ export async function GET(request: Request) {
     ok: true,
     source: catalog.source,
     count: catalog.products.length,
+    syncedAt: new Date().toISOString(),
+    prices: catalog.products.map((p) => ({
+      id: p.id,
+      title: p.title,
+      price: p.price,
+      originalPrice: p.originalPrice ?? null,
+    })),
   });
 }
