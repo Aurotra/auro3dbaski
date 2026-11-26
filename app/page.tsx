@@ -8,7 +8,6 @@ import { TopVideosShowcase } from "@/components/home/top-videos-showcase";
 import { getInstagramVideos } from "@/lib/instagram-videos";
 import { getShopierProducts } from "@/lib/shopier";
 import { ogImage } from "@/lib/seo";
-import { getSocialStatsSafe } from "@/lib/social-stats";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
 
@@ -26,8 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [stats, instagramVideos, catalog] = await Promise.all([
-    getSocialStatsSafe(),
+  const [instagramVideos, catalog] = await Promise.all([
     getInstagramVideos(),
     getShopierProducts(),
   ]);
@@ -37,7 +35,7 @@ export default async function HomePage() {
       <Hero />
       <TopVideosShowcase videos={instagramVideos} />
       <IntroBlock />
-      <StatsStrip totalFollowers={stats.totalFollowers} />
+      <StatsStrip />
       <ProductStrip products={catalog.products.slice(0, 4)} />
       <SeriesGrid videos={instagramVideos} />
       <ClosingCta />

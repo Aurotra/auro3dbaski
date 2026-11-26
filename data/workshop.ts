@@ -10,7 +10,7 @@ export const stats: Stat[] = [
   {
     id: "followers",
     label: "Toplam takipçi",
-    value: 7_000,
+    value: 10_000,
     suffix: "+",
     format: "grouped",
   },

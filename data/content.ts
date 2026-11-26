@@ -128,7 +128,7 @@ export type Partner = {
 
 export const partners: Partner[] = [];
 
-const followersStat = stats.find((s) => s.id === "followers")?.value ?? 7_000;
+const followersStat = stats.find((s) => s.id === "followers")?.value ?? 10_000;
 const viewsStat = stats.find((s) => s.id === "views")?.value ?? 3_000_000;
 
 export const mediaKit = {
