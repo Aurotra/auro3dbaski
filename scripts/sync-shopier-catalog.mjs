@@ -49,6 +49,27 @@ function cookieFromResponse(res) {
   return parts.map((c) => c.split(";")[0]).filter(Boolean).join("; ");
 }
 
+function parseTl(value) {
+  const n = Number(
+    String(value ?? "")
+      .replace(/\./g, "")
+      .replace(",", ".")
+      .replace(/[^\d.]/g, ""),
+  );
+  return Number.isFinite(n) ? n : null;
+}
+
+function discountLabel(price, originalPrice, rate) {
+  if (rate != null && String(rate) !== "0" && String(rate) !== "") {
+    return `%${rate} İndirim`;
+  }
+  const current = parseTl(price);
+  const previous = parseTl(originalPrice);
+  if (!current || !previous || previous <= current) return undefined;
+  const computed = Math.round((1 - current / previous) * 100);
+  return computed > 0 ? `%${computed} İndirim` : undefined;
+}
+
 function mapProduct(item, midBase) {
   const id = String(item.id);
   const title = decodeEntities(item.name);
@@ -67,11 +88,9 @@ function mapProduct(item, midBase) {
     originalRaw !== price
       ? originalRaw
       : undefined;
-  const rate = item.labels?.discounted_product?.rate;
-  const discount =
-    originalPrice && rate != null && String(rate) !== "0"
-      ? `%${rate} İndirim`
-      : undefined;
+  const discount = originalPrice
+    ? discountLabel(price, originalPrice, item.labels?.discounted_product?.rate)
+    : undefined;
 
   const fileName = item.primary_image ?? "";
   const imageUrl =
@@ -93,64 +112,92 @@ function mapProduct(item, midBase) {
 }
 
 async function fetchSession() {
+  const failures = [];
   for (const url of STORE_URLS) {
-    const res = await fetch(url, {
-      redirect: "follow",
-      headers: {
-        "User-Agent": UA,
-        Accept:
-          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
-        Referer: "https://www.shopier.com/",
-      },
-    });
-    if (!res.ok) continue;
-    const html = await res.text();
-    const csrf = extractCsrf(html);
-    if (!csrf || !html.includes("shopier--product-list-section")) continue;
-    return { html, csrf, cookie: cookieFromResponse(res) };
+    try {
+      const res = await fetch(url, {
+        redirect: "follow",
+        headers: {
+          "User-Agent": UA,
+          Accept:
+            "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+          "Accept-Language": "tr-TR,tr;q=0.9,en-US;q=0.8,en;q=0.7",
+          Referer: "https://www.shopier.com/",
+        },
+      });
+      const html = await res.text();
+      const csrf = extractCsrf(html);
+      const hasList = html.includes("shopier--product-list-section");
+      if (!res.ok || !csrf || !hasList) {
+        const title = html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "";
+        failures.push(
+          `${url} status=${res.status} csrf=${Boolean(csrf)} list=${hasList} title=${title.slice(0, 80)}`,
+        );
+        continue;
+      }
+      return { html, csrf, cookie: cookieFromResponse(res) };
+    } catch (error) {
+      failures.push(
+        `${url} ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
   }
-  throw new Error("shopier-session-failed");
+  throw new Error(`shopier-session-failed: ${failures.join(" | ")}`);
 }
 
 async function fetchCatalog() {
   const session = await fetchSession();
-  const body = new URLSearchParams({
-    start: "50",
-    offset: "0",
-    filter: "0",
-    sort: "0",
-    filterMinPrice: "",
-    filterMaxPrice: "",
-    datesort: "-1",
-    pricesort: "-1",
-    value: "",
-  });
+  const pageSize = 50;
+  const collected = [];
+  let imageMid;
+  let offset = 0;
 
-  const res = await fetch(SEARCH_URL, {
-    method: "POST",
-    headers: {
-      "User-Agent": UA,
-      "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-      Accept: "application/json, text/javascript, */*; q=0.01",
-      Origin: "https://www.shopier.com",
-      Referer: STORE_URLS[0],
-      "X-Requested-With": "XMLHttpRequest",
-      "X-CSRF-TOKEN": session.csrf,
-      ...(session.cookie ? { Cookie: session.cookie } : {}),
-    },
-    body,
-  });
+  for (let page = 0; page < 20; page += 1) {
+    const body = new URLSearchParams({
+      start: String(pageSize),
+      offset: String(offset),
+      filter: "0",
+      sort: "0",
+      filterMinPrice: "",
+      filterMaxPrice: "",
+      datesort: "-1",
+      pricesort: "-1",
+      value: "",
+    });
 
-  if (!res.ok) throw new Error(`shopier-api-${res.status}`);
-  const json = await res.json();
-  if (!Array.isArray(json.products) || json.products.length === 0) {
-    throw new Error("shopier-api-empty");
+    const res = await fetch(SEARCH_URL, {
+      method: "POST",
+      headers: {
+        "User-Agent": UA,
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        Accept: "application/json, text/javascript, */*; q=0.01",
+        Origin: "https://www.shopier.com",
+        Referer: STORE_URLS[0],
+        "X-Requested-With": "XMLHttpRequest",
+        "X-CSRF-TOKEN": session.csrf,
+        ...(session.cookie ? { Cookie: session.cookie } : {}),
+      },
+      body,
+    });
+
+    if (!res.ok) throw new Error(`shopier-api-${res.status}`);
+    const json = await res.json();
+    imageMid = json.image_endpoints?.mid ?? imageMid;
+    const batch = Array.isArray(json.products) ? json.products : [];
+    if (batch.length === 0) break;
+    collected.push(...batch);
+    if (!json.show_more) break;
+    offset += batch.length;
   }
 
-  const products = json.products
-    .map((p) => mapProduct(p, json.image_endpoints?.mid))
-    .filter(Boolean);
+  const seen = new Set();
+  const products = [];
+  for (const item of collected) {
+    const product = mapProduct(item, imageMid);
+    if (!product || seen.has(product.id)) continue;
+    seen.add(product.id);
+    products.push(product);
+  }
 
   if (products.length === 0) throw new Error("shopier-map-empty");
   return products;

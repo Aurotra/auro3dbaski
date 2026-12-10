@@ -1,19 +1,121 @@
 [
   {
-    "id": "51574530",
-    "title": "SAVAŞCI KEDİ",
-    "price": "650,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_8056b143a4039106e33174667391a3e6.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/51574530"
+    "id": "53975739",
+    "title": "YILBAŞI KURABİYESİ SETİ",
+    "price": "429,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_5cdc801bd14aea0e118e2d566a69a313.webp",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/53975739"
+  },
+  {
+    "id": "53975831",
+    "title": "YILBAŞI KURABİYESİ KALIBI - SET 2",
+    "price": "429,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_f50665781b0874f226d7c24ef3da2f39.webp",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/53975831"
+  },
+  {
+    "id": "53975892",
+    "title": "YILBAŞI KURABİYESİ KALIBI - SET 3",
+    "price": "519,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_1cb10db0c88ac08624434a5bf831df0a.webp",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/53975892"
+  },
+  {
+    "id": "53975592",
+    "title": "YILBAŞI KURABİYE KALIBI SET 4",
+    "price": "349,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_417118d0ed8062bfed8c23f075489c94.webp",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/53975592"
+  },
+  {
+    "id": "43559813",
+    "title": "Kişiye Özel Anılar Müzesi – 3D Çerçeve",
+    "price": "2.500,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_c5491d60440a52624bcb2ad13aa6b842.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/43559813",
+    "originalPrice": "3.000,00 TL",
+    "discount": "%17 İndirim"
+  },
+  {
+    "id": "52104026",
+    "title": "3D Ay Lambası | Dekoratif Dolunay Gece Lambası",
+    "price": "789,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_9c482186602d3195d8f02e49bd1af188.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/52104026",
+    "originalPrice": "999,00 TL",
+    "discount": "%21 İndirim"
   },
   {
     "id": "42129542",
     "title": "LUMİRA - Ambiyans Işığı",
-    "price": "1.000,00 TL",
+    "price": "950,00 TL",
     "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_dd6520698df78aedb09701d01dd909d6.jpeg",
     "shopierUrl": "https://www.shopier.com/auro3dbaski/42129542",
     "originalPrice": "1.500,00 TL",
-    "discount": "%33 İndirim"
+    "discount": "%37 İndirim"
+  },
+  {
+    "id": "51574530",
+    "title": "SAVAŞCI KEDİ",
+    "price": "549,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_8056b143a4039106e33174667391a3e6.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/51574530",
+    "originalPrice": "650,00 TL",
+    "discount": "%16 İndirim"
+  },
+  {
+    "id": "49379907",
+    "title": "Sardalya Takı Kutusu | Krem & Pembe",
+    "price": "480,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_ceb641ea55d87e4b90c2c2510754604a.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/49379907",
+    "originalPrice": "599,00 TL",
+    "discount": "%20 İndirim"
+  },
+  {
+    "id": "49379845",
+    "title": "Sardalya Takı Kutusu | Pembe",
+    "price": "480,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_11bae433fcd3a5ccfd908a2a660f95cf.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/49379845",
+    "originalPrice": "599,00 TL",
+    "discount": "%20 İndirim"
+  },
+  {
+    "id": "49379931",
+    "title": "Sardalya Takı Kutusu | Krem & Soft Pembe",
+    "price": "480,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_3d49453b38f2c899741208e68192e724.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/49379931",
+    "originalPrice": "599,00 TL",
+    "discount": "%20 İndirim"
+  },
+  {
+    "id": "49379876",
+    "title": "Sardalya Takı Kutusu | Mavi",
+    "price": "480,00 TL",
+    "imageUrl": "",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/49379876",
+    "originalPrice": "599,00 TL",
+    "discount": "%20 İndirim"
+  },
+  {
+    "id": "49717093",
+    "title": "Sardalya Takı Kutusu | Metalik",
+    "price": "480,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_fbe0e3b82618d541d2bdcf1709ac4285.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/49717093",
+    "originalPrice": "599,00 TL",
+    "discount": "%20 İndirim"
+  },
+  {
+    "id": "49717068",
+    "title": "Sardalya Takı Kutusu | Mor",
+    "price": "480,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_d1573df1f67ace35b63516b03bc83ac2.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/49717068",
+    "originalPrice": "599,00 TL",
+    "discount": "%20 İndirim"
   },
   {
     "id": "41163104",
@@ -23,22 +125,20 @@
     "shopierUrl": "https://www.shopier.com/auro3dbaski/41163104"
   },
   {
-    "id": "49379845",
-    "title": "Sardalya Takı Kutusu | Pembe",
-    "price": "459,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_11bae433fcd3a5ccfd908a2a660f95cf.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/49379845",
-    "originalPrice": "599,00 TL",
-    "discount": "%23 İndirim"
+    "id": "42365663",
+    "title": "Yılbaşı Temalı Stitch",
+    "price": "899,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_65943b4b8934cea5da86d0c16095cb73.jpeg",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/42365663",
+    "originalPrice": "1.200,00 TL",
+    "discount": "%25 İndirim"
   },
   {
-    "id": "43559813",
-    "title": "Kişiye Özel Anılar Müzesi – 3D Çerçeve",
-    "price": "2.000,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_c5491d60440a52624bcb2ad13aa6b842.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/43559813",
-    "originalPrice": "2.750,00 TL",
-    "discount": "%27 İndirim"
+    "id": "43560642",
+    "title": "6 Çerçeve, 6 Figür, 2 Eser",
+    "price": "519,00 TL",
+    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_14e583fa139a331aaf11b94f879092ef.png",
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/43560642"
   },
   {
     "id": "50535760",
@@ -52,11 +152,11 @@
   {
     "id": "50347929",
     "title": "GTA VI - 3D Dekorasyon Disk",
-    "price": "319,00 TL",
+    "price": "459,00 TL",
     "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_cd60f76c0aebabdaf745f0b6d5a84148.jpeg",
     "shopierUrl": "https://www.shopier.com/auro3dbaski/50347929",
     "originalPrice": "650,00 TL",
-    "discount": "%51 İndirim"
+    "discount": "%29 İndirim"
   },
   {
     "id": "50683470",
@@ -68,56 +168,13 @@
     "discount": "%19 İndirim"
   },
   {
-    "id": "49379907",
-    "title": "Sardalya Takı Kutusu | Krem & Pembe",
-    "price": "459,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_ceb641ea55d87e4b90c2c2510754604a.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/49379907",
-    "originalPrice": "599,00 TL",
-    "discount": "%23 İndirim"
-  },
-  {
-    "id": "49379931",
-    "title": "Sardalya Takı Kutusu | Krem & Soft Pembe",
-    "price": "459,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_3d49453b38f2c899741208e68192e724.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/49379931",
-    "originalPrice": "599,00 TL",
-    "discount": "%23 İndirim"
-  },
-  {
-    "id": "49717068",
-    "title": "Sardalya Takı Kutusu | Mor",
-    "price": "459,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_d1573df1f67ace35b63516b03bc83ac2.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/49717068",
-    "originalPrice": "599,00 TL",
-    "discount": "%23 İndirim"
-  },
-  {
-    "id": "49717093",
-    "title": "Sardalya Takı Kutusu | Metalik",
-    "price": "459,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_fbe0e3b82618d541d2bdcf1709ac4285.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/49717093",
-    "originalPrice": "599,00 TL",
-    "discount": "%23 İndirim"
-  },
-  {
-    "id": "49379876",
-    "title": "Sardalya Takı Kutusu | Mavi",
-    "price": "459,00 TL",
-    "imageUrl": "",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/49379876",
-    "originalPrice": "599,00 TL",
-    "discount": "%23 İndirim"
-  },
-  {
     "id": "48304917",
     "title": "MECCHA CHAMELEON 6'lı Poz Seti",
-    "price": "399,00 TL",
+    "price": "299,00 TL",
     "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_9db8a67e87fb5bca58115ba18d7531d3.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/48304917"
+    "shopierUrl": "https://www.shopier.com/auro3dbaski/48304917",
+    "originalPrice": "399,00 TL",
+    "discount": "%25 İndirim"
   },
   {
     "id": "48020449",
@@ -131,11 +188,11 @@
   {
     "id": "47251112",
     "title": "Sihirli Ödeme Asası",
-    "price": "469,00 TL",
+    "price": "400,00 TL",
     "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_c625fd487d34cef27db31f1b7cc73fed.png",
     "shopierUrl": "https://www.shopier.com/auro3dbaski/47251112",
     "originalPrice": "519,00 TL",
-    "discount": "%10 İndirim"
+    "discount": "%23 İndirim"
   },
   {
     "id": "44278985",
@@ -143,22 +200,6 @@
     "price": "350,00 TL",
     "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_8bb0a1eb61187ae55b9a4a137f94b27b.jpeg",
     "shopierUrl": "https://www.shopier.com/auro3dbaski/44278985"
-  },
-  {
-    "id": "43560642",
-    "title": "6 Çerçeve, 6 Figür, 2 Eser",
-    "price": "519,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_14e583fa139a331aaf11b94f879092ef.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/43560642"
-  },
-  {
-    "id": "42365663",
-    "title": "Yılbaşı Temalı Stitch",
-    "price": "899,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_65943b4b8934cea5da86d0c16095cb73.jpeg",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/42365663",
-    "originalPrice": "1.200,00 TL",
-    "discount": "%25 İndirim"
   },
   {
     "id": "41369888",
@@ -173,12 +214,5 @@
     "price": "350,00 TL",
     "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_f8285d961f8bebcf3b39644c2e682d92.jpeg",
     "shopierUrl": "https://www.shopier.com/auro3dbaski/41369851"
-  },
-  {
-    "id": "52104026",
-    "title": "3D Ay Lambası | Dekoratif Dolunay Gece Lambası",
-    "price": "999,00 TL",
-    "imageUrl": "https://cdn.shopier.app/pictures_mid/Auro3dbaski_9c482186602d3195d8f02e49bd1af188.png",
-    "shopierUrl": "https://www.shopier.com/auro3dbaski/52104026"
   }
 ]

@@ -117,6 +117,29 @@ function midImageUrl(fileName: string | undefined, midBase?: string): string {
   return `${base}${fileName}`;
 }
 
+function parseTl(value: string | undefined): number | null {
+  if (!value) return null;
+  const n = Number(
+    value.replace(/\./g, "").replace(",", ".").replace(/[^\d.]/g, ""),
+  );
+  return Number.isFinite(n) ? n : null;
+}
+
+function discountLabel(
+  price: string,
+  originalPrice: string,
+  rate: string | number | undefined,
+): string | undefined {
+  if (rate != null && String(rate) !== "0" && String(rate) !== "") {
+    return `%${rate} İndirim`;
+  }
+  const current = parseTl(price);
+  const previous = parseTl(originalPrice);
+  if (!current || !previous || previous <= current) return undefined;
+  const computed = Math.round((1 - current / previous) * 100);
+  return computed > 0 ? `%${computed} İndirim` : undefined;
+}
+
 function mapApiProduct(
   item: ShopierApiProduct,
   imageMid?: string,
@@ -135,11 +158,9 @@ function mapApiProduct(
     discounted && originalRaw && originalRaw !== "0,00 TL" && originalRaw !== price
       ? originalRaw
       : undefined;
-  const rate = item.labels?.discounted_product?.rate;
-  const discount =
-    originalPrice && rate != null && String(rate) !== "0"
-      ? `%${rate} İndirim`
-      : undefined;
+  const discount = originalPrice
+    ? discountLabel(price, originalPrice, item.labels?.discounted_product?.rate)
+    : undefined;
 
   return decorateProduct({
     id,
@@ -245,13 +266,14 @@ async function fetchShopierSession(
   return null;
 }
 
-async function fetchShopierViaApi(
+async function fetchShopierPage(
   session: ShopierSession,
-  forceFresh = false,
-): Promise<Product[]> {
+  offset: number,
+  forceFresh: boolean,
+): Promise<ShopierApiResponse | null> {
   const body = new URLSearchParams({
     start: "50",
-    offset: "0",
+    offset: String(offset),
     filter: "0",
     sort: "0",
     filterMinPrice: "",
@@ -283,17 +305,46 @@ async function fetchShopierViaApi(
       },
       body,
     });
-    if (!res.ok) return [];
-    const json = (await res.json()) as ShopierApiResponse;
-    if (!Array.isArray(json.products) || json.products.length === 0) return [];
-    return json.products
-      .map((p) => mapApiProduct(p, json.image_endpoints?.mid))
-      .filter((p): p is Product => p != null);
+    if (!res.ok) return null;
+    return (await res.json()) as ShopierApiResponse;
   } catch {
-    return [];
+    return null;
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function fetchShopierViaApi(
+  session: ShopierSession,
+  forceFresh = false,
+): Promise<Product[]> {
+  const collected: ShopierApiProduct[] = [];
+  let imageMid: string | undefined;
+  let offset = 0;
+
+  for (let page = 0; page < 20; page += 1) {
+    const json = await fetchShopierPage(session, offset, forceFresh);
+    if (!json) {
+      if (page === 0) return [];
+      break;
+    }
+    imageMid = json.image_endpoints?.mid ?? imageMid;
+    const batch = Array.isArray(json.products) ? json.products : [];
+    if (batch.length === 0) break;
+    collected.push(...batch);
+    if (!json.show_more) break;
+    offset += batch.length;
+  }
+
+  const seen = new Set<string>();
+  const products: Product[] = [];
+  for (const item of collected) {
+    const mapped = mapApiProduct(item, imageMid);
+    if (!mapped || seen.has(mapped.id)) continue;
+    seen.add(mapped.id);
+    products.push(mapped);
+  }
+  return products;
 }
 
 async function fetchShopierUncached(
@@ -327,7 +378,7 @@ async function fetchShopierUncached(
 
 const getShopierProductsCached = unstable_cache(
   () => fetchShopierUncached(false),
-  ["shopier-products-v6"],
+  ["shopier-products-v7"],
   { revalidate: SHOPIER_REVALIDATE_SECONDS, tags: [SHOPIER_CACHE_TAG] },
 );
 
