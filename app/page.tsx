@@ -5,8 +5,8 @@ import { ProductStrip } from "@/components/home/product-strip";
 import { SeriesGrid } from "@/components/home/series-grid";
 import { StatsStrip } from "@/components/home/stats-strip";
 import { TopVideosShowcase } from "@/components/home/top-videos-showcase";
+import { products } from "@/data/products";
 import { getInstagramVideos } from "@/lib/instagram-videos";
-import { getShopierProducts } from "@/lib/shopier";
 import { ogImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import type { Metadata } from "next";
@@ -25,10 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [instagramVideos, catalog] = await Promise.all([
-    getInstagramVideos(),
-    getShopierProducts(),
-  ]);
+  const instagramVideos = await getInstagramVideos();
 
   return (
     <>
@@ -36,7 +33,7 @@ export default async function HomePage() {
       <TopVideosShowcase videos={instagramVideos} />
       <IntroBlock />
       <StatsStrip />
-      <ProductStrip products={catalog.products.slice(0, 4)} />
+      <ProductStrip products={products.slice(0, 4)} />
       <SeriesGrid videos={instagramVideos} />
       <ClosingCta />
     </>

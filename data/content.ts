@@ -84,7 +84,7 @@ export const productionFaq: FaqItem[] = [
     a: "Parçanın çalışacağı ortam sıcaklığı, maruz kalacağı mekanik yük, UV dayanımı gereksinimi ve kimyasal temas durumuna göre mühendislik analizi yaparak en optimum malzemeyi belirliyoruz.",
   },
   {
-    q: "Sipariş ettiğim parçanın tolerans hassasiyeti nedir?",
+    q: "Üretim talebimdeki parçanın tolerans hassasiyeti nedir?",
     a: "FDM üretimlerimizde geometriye ve kullanılan malzemeye bağlı olarak standart boyutsal toleransımız ±0,15 mm ile ±0,2 mm aralığındadır. Reçine (SLA) baskılarda bu değer mikron seviyelerine inmektedir.",
   },
   {
@@ -93,7 +93,7 @@ export const productionFaq: FaqItem[] = [
   },
   {
     q: "Teslimat süresi ne kadardır?",
-    a: "Onaylanan siparişlerde prototipleme ve test modelleri genellikle 1–3 iş günü içerisinde üretilip kargoya teslim edilir. Seri veya yüksek hacimli parçalarda süre proje kapsamına göre önceden planlanır.",
+    a: "Onaylanan üretim taleplerinde prototipleme ve test modelleri genellikle 1–3 iş günü içerisinde üretilip kargoya teslim edilir. Seri veya yüksek hacimli parçalarda süre proje kapsamına göre önceden planlanır.",
   },
   {
     q: "Gönderdiğim tasarımların gizliliği korunuyor mu?",

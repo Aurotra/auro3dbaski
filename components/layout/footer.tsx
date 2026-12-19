@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 const footerNav = [
   { href: "/icerikler", label: "İçerikler" },
-  { href: "/magaza", label: "Mağaza" },
+  { href: "/magaza", label: "Vitrin" },
   { href: "/araclar", label: "Araçlar" },
   { href: "/bilgi-bankasi", label: "Bilgi Bankası" },
   { href: "/ozel-uretim", label: "Özel Üretim" },

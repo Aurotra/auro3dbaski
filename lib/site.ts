@@ -33,7 +33,7 @@ export const site = {
 
 export const nav = [
   { href: "/icerikler", label: "İçerikler" },
-  { href: "/magaza", label: "Mağaza" },
+  { href: "/magaza", label: "Vitrin" },
   { href: "/araclar", label: "Araçlar" },
   { href: "/bilgi-bankasi", label: "Bilgi Bankası" },
   { href: "/ozel-uretim", label: "Özel Üretim" },

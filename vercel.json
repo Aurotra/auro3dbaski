@@ -2,11 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "regions": ["fra1"],
-  "trailingSlash": false,
-  "crons": [
-    {
-      "path": "/api/cron/shopier",
-      "schedule": "0 7 * * *"
-    }
-  ]
+  "trailingSlash": false
 }

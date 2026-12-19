@@ -4,7 +4,7 @@ Kaynak: ürün brief’i. Marka adı `lib/site.ts` içinde `brandName`.
 
 ## Marka
 
-Auro3DBaskı (ileride Suber3D / SB3DBaski). FDM + SLA fonksiyonel/seri üretim; Instagram, TikTok, YouTube Shorts’ta Türkçe eğitici içerik; Shopier / Trendyol / Etsy vitrini; interaktif web araçları.
+Auro3DBaskı (ileride Suber3D / SB3DBaski). FDM + SLA fonksiyonel/seri üretim; Instagram, TikTok, YouTube Shorts’ta Türkçe eğitici içerik; atölye vitrini ve teklif odaklı tanıtım sitesi; interaktif web araçları.
 
 Ruh: atölyenin içinden, samimi, kamera arkası + mühendislik ciddiyeti. Stok foto, ajans dili, SaaS landing yok.
 
@@ -20,4 +20,4 @@ E-posta: `auro3dbaski@gmail.com` (tek adres). Formspree. Analytics: Vercel Analy
 
 301: `/hizmetler` → `/ozel-uretim`, `/teklif` → `/ozel-uretim`.
 
-İçerik TODO’ları data/ dosyalarında. Gerçek foto, fiyat, rakam, video ve platform linkleri sonradan doldurulacak.
+İçerik TODO’ları data/ dosyalarında. Gerçek foto, rakam, video ve platform linkleri sonradan doldurulacak.

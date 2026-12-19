@@ -1,32 +1,11 @@
-import shopierCatalog from "@/data/shopier-catalog.json";
-
-export const shopierStoreUrl = "https://www.shopier.com/auro3dbaski";
+import vitrinCatalog from "@/data/vitrin.json";
 
 export type Product = {
   id: string;
   title: string;
-  price: string;
-  originalPrice?: string;
-  discount?: string;
   imageUrl: string;
-  shopierUrl: string;
   description?: string;
   variants?: string[];
-};
-
-const LOCAL_IMAGES: Record<string, string> = {
-  "41163104": "/images/shop/41163104.webp",
-  "50347929": "/images/shop/50347929.webp",
-  "49717093": "/images/shop/49717093.webp",
-  "49717068": "/images/shop/49717068.webp",
-};
-
-/** Shopier vitrininde uzantısız kalan görseller — ürün sayfasındaki çalışan kopya. */
-const IMAGE_OVERRIDES: Record<string, string> = {
-  "49379876":
-    "https://cdn.shopier.app/pictures_large/Auro3dbaski_b83d4424e8766b7674242d77f18e2e2b.png",
-  "48020449":
-    "https://cdn.shopier.app/pictures_large/Auro3dbaski_5afe9eb02c7e6e15da11ae0272cec0ab.png",
 };
 
 const SARDALYA_VARIANTS = [
@@ -80,19 +59,12 @@ const VARIANTS_BY_ID: Record<string, string[]> = {
 export function decorateProduct(product: Product): Product {
   return {
     ...product,
-    imageUrl:
-      LOCAL_IMAGES[product.id] ??
-      IMAGE_OVERRIDES[product.id] ??
-      product.imageUrl,
     description: product.description ?? DESCRIPTION_BY_ID[product.id],
     variants: product.variants ?? VARIANTS_BY_ID[product.id],
   };
 }
 
-/**
- * Shopier canlı çekimi düşerse kullanılan son doğrulanmış vitrin.
- * `data/shopier-catalog.json` cron / sync script ile güncellenir.
- */
-export const products: Product[] = (
-  shopierCatalog as Product[]
-).map(decorateProduct);
+/** Atölye vitrini — tanıtım amaçlı, satış bilgisi yok. */
+export const products: Product[] = (vitrinCatalog as Product[]).map(
+  decorateProduct,
+);

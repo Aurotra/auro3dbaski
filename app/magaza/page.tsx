@@ -1,31 +1,23 @@
 import { ShopGrid } from "@/components/shop/shop-grid";
-import { shopierStoreUrl } from "@/data/products";
+import { products } from "@/data/products";
 import { pageMeta } from "@/lib/seo";
-import { getShopierProducts } from "@/lib/shopier";
 import { site } from "@/lib/site";
 
-export const revalidate = 300;
-
 export const metadata = pageMeta({
-  title: "Mağaza",
+  title: "Vitrin",
   description:
-    "Auro 3D Baskı atölyesinden çıkan parçalar. Ödeme Shopier üzerinde tamamlanır.",
+    "Auro 3D Baskı atölyesinden çıkan parçalar. Tanıtım vitrini; üretim talebi için teklif alın.",
   path: "/magaza",
 });
 
-export default async function MagazaPage() {
-  const catalog = await getShopierProducts();
+export default function MagazaPage() {
   const listing = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `${site.name} mağaza`,
-    numberOfItems: catalog.products.length,
-    itemListElement: catalog.products.map((p, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: p.shopierUrl,
-      name: p.title,
-    })),
+    "@type": "CollectionPage",
+    name: `${site.name} vitrin`,
+    description:
+      "Atölyeden çıkan parçaların tanıtım vitrini. Fiyat ve doğrudan satış yoktur.",
+    url: `${site.url}/magaza`,
   };
 
   return (
@@ -38,27 +30,23 @@ export default async function MagazaPage() {
         Vitrin
       </p>
       <h1 className="mt-3 border-l-4 border-accent pl-4 font-display text-4xl text-text">
-        Mağaza
+        Atölyeden çıkanlar
       </h1>
       <p className="mt-4 max-w-2xl text-muted">
-        Shopier’de listelenen tüm parçalar. Stok ve ödeme Shopier’de tamamlanır.
+        Parçalar tanıtım amaçlıdır. Benzer bir iş veya özel üretim için teklif
+        formunu kullanın.
       </p>
       <div className="mt-10">
-        <ShopGrid products={catalog.products} />
+        <ShopGrid products={products} />
       </div>
       <p className="mt-10 text-sm text-muted">
         Özel parça için{" "}
-        <a href="/ozel-uretim" className="text-accent-2">
-          teklif
+        <a href="/ozel-uretim#form" className="text-accent-2">
+          teklif alın
         </a>
         {" · "}
-        <a
-          href={shopierStoreUrl}
-          className="text-accent-2"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Shopier mağazası
+        <a href="/iletisim" className="text-accent-2">
+          iletişime geçin
         </a>
       </p>
     </div>

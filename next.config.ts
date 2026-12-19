@@ -16,9 +16,6 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     contentDispositionType: "inline",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    remotePatterns: [
-      { protocol: "https", hostname: "cdn.shopier.app", pathname: "/**" },
-    ],
   },
   async headers() {
     return [
@@ -84,6 +81,56 @@ const nextConfig: NextConfig = {
       {
         source: "/malzemeler",
         destination: "/ozel-uretim",
+        permanent: true,
+      },
+      {
+        source: "/sepet",
+        destination: "/ozel-uretim",
+        permanent: true,
+      },
+      {
+        source: "/cart",
+        destination: "/ozel-uretim",
+        permanent: true,
+      },
+      {
+        source: "/odeme",
+        destination: "/ozel-uretim",
+        permanent: true,
+      },
+      {
+        source: "/checkout",
+        destination: "/ozel-uretim",
+        permanent: true,
+      },
+      {
+        source: "/siparis",
+        destination: "/iletisim",
+        permanent: true,
+      },
+      {
+        source: "/siparisler",
+        destination: "/iletisim",
+        permanent: true,
+      },
+      {
+        source: "/siparislerim",
+        destination: "/iletisim",
+        permanent: true,
+      },
+      {
+        source: "/hesap",
+        destination: "/iletisim",
+        permanent: true,
+      },
+      {
+        source: "/giris",
+        destination: "/iletisim",
+        permanent: true,
+      },
+      {
+        source: "/login",
+        destination: "/iletisim",
         permanent: true,
       },
     ];
